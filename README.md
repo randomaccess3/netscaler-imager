@@ -68,6 +68,21 @@ stripped.
 4. Writes the image to the local output directory
 5. Displays a live progress bar during transfer
 
+## Repairing a DA0 image
+
+Use `repair_da0.py` to remove the first 32,256 bytes of an image:
+
+```bash
+python repair_da0.py da0.img                 # Write da0.repaired.img (default)
+python repair_da0.py --backup-copy da0.img   # Same as the default
+python repair_da0.py --fix-in-place da0.img  # Replace da0.img
+```
+
+Copy mode leaves the original unchanged and refuses to overwrite an existing
+repaired copy. In-place mode writes a temporary file beside the image before
+replacing it, so it needs enough free space for the repaired image. Files
+smaller than 32,256 bytes are rejected.
+
 ## Mounting
 
 Mount the imaged disks read-only under `/mnt/netscaler`:
