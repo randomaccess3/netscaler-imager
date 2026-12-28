@@ -70,7 +70,13 @@ stripped.
 
 ## Repairing a DA0 image
 
-Use `repair_da0.py` to remove the first 32,256 bytes of an image:
+This repair is only needed when importing the DA0 image into Autopsy.
+The [mounting script](#mounting) works directly with the original `da0.img`;
+no repair is needed before mounting. See
+[NetScaler Imaging and Mounting](https://thinkdfir.com/2026/11/30/netscaler-imaging-and-mounting/)
+for the full walkthrough.
+
+For Autopsy, use `repair_da0.py` to remove the first 32,256 bytes of the image:
 
 ```bash
 python repair_da0.py da0.img                 # Write da0.repaired.img (default)
